@@ -462,6 +462,34 @@ async def realtime_loop() -> None:
             note_error(f"realtime error: {exc}")
 
 
+def reconcile_stale_state() -> int:
+    """Close alerts/anomalies left ACTIVE by a previous process.
+
+    A restart (or a demo script run against the live database) can leave
+    warnings that no live window owns any more. Reconcile them at startup so the
+    dashboard never shows a CRITICAL warning for a zone that is actually NORMAL.
+    """
+    closed = 0
+    for z in ZONES:
+        ev = db.get_open_event(z["id"])
+        if ev:
+            db.close_event(ev["id"], status="INTERRUPTED")
+            db.log_system_event("ANOMALY_RESOLVED", z["id"],
+                                {"anomaly_id": ev["id"], "reason": "stale state reconciled at startup"})
+            closed += 1
+        alert = db.get_open_alert(z["id"])
+        if alert:
+            db.update_alert(alert["id"], status="RESOLVED")
+            db.log_system_event("ALERT_RESOLVED", z["id"],
+                                {"alert_id": alert["id"], "reason": "stale state reconciled at startup"})
+            closed += 1
+        db.update_zone_status(z["id"], "NORMAL", 0, 0, False)
+    if closed:
+        db.log_system_event("STATE_RECONCILED", None, {"records": closed})
+        request_status()
+    return closed
+
+
 @app.on_event("startup")
 async def startup() -> None:
     try:
@@ -469,6 +497,12 @@ async def startup() -> None:
     except Exception as exc:
         note_error(f"database init failed: {exc}")
         print("[db] init failed:", exc)
+    try:
+        n = reconcile_stale_state()
+        if n:
+            print(f"[startup] reconciled {n} stale record(s) left by a previous process")
+    except Exception as exc:
+        note_error(f"startup reconcile failed: {exc}")
     S["bundle"] = load_bundle()
     if S["bundle"] is None:
         note_error("AI model bundle unavailable - run backend/train.py")
