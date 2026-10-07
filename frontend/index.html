@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SENSE-X — Early Failure Command Center</title>
+    <meta name="description" content="SENSE-X: AI for detecting invisible infrastructure failures before they become visible emergencies." />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      /* Restore the saved theme before first paint so the UI never flashes. */
+      (function () {
+        try {
+          var t = localStorage.getItem('sensex-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

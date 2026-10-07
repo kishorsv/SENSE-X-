@@ -1,0 +1,34 @@
+# secrets - never commit
+.env.local
+.env
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# node
+node_modules/
+frontend/dist/
+
+# local database + runtime data
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db-*
+
+# downloaded tooling (portable PostgreSQL used for local verification)
+.tools/
+
+# editors / os
+.DS_Store
+*.log
+
+# agent workspace metadata
+.freebuff/
+
+# scratch/verification databases
+data/*_scratch.db
+backend/*_demo_log.txt

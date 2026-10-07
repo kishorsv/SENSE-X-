@@ -1,0 +1,73 @@
+{
+  "sample_level": {
+    "accuracy": 0.9941679235796883,
+    "precision": 0.9968141592920354,
+    "recall": 0.9828970331588133,
+    "f1": 0.9898066783831283,
+    "false_positive_rate": 0.001271186440677966,
+    "roc_auc": 0.9989415407065597,
+    "pr_auc": 0.997896240830024,
+    "support_normal": 7080,
+    "support_failure": 2865,
+    "threshold": 0.5,
+    "by_leak_severity": {
+      "early_severity_0.10_0.25": {
+        "support": 223,
+        "recall_at_threshold": 0.7847533632286996,
+        "mean_failure_probability": 0.8014333438989317
+      },
+      "mid_severity_0.25_0.50": {
+        "support": 374,
+        "recall_at_threshold": 0.9973262032085561,
+        "mean_failure_probability": 0.9974001605210625
+      },
+      "late_severity_0.50_1.00": {
+        "support": 739,
+        "recall_at_threshold": 1.0,
+        "mean_failure_probability": 1.0
+      }
+    }
+  },
+  "event_level": {
+    "test_sequences": 80,
+    "failure_sequences": 30,
+    "detected_failure_sequences": 30,
+    "detection_rate": 1.0,
+    "normal_sequences": 50,
+    "false_alarm_sequences": 0,
+    "false_alarm_sequence_rate": 0.0,
+    "mean_detection_latency_sim_min": 1.6333333333333333,
+    "median_detection_latency_sim_min": 0.0,
+    "mean_latency_from_leak_introduction_sim_min": 6.133333333333334,
+    "median_latency_from_leak_introduction_sim_min": 5.0,
+    "premature_alarm_sequences": 0,
+    "latency_unit": "simulated minutes (1 tick = 1 simulated minute)",
+    "isolation_forest_flagged_failure_rate": 0.9197207678883071
+  },
+  "verification": {
+    "verification_sequences": 48,
+    "verified_sequences": 48,
+    "resolution_verification_rate": 1.0,
+    "mean_ticks_to_normal_band": 23.395833333333332,
+    "median_ticks_to_normal_band": 22.5,
+    "unit": "simulated minutes after repair"
+  },
+  "dataset": {
+    "label": "Prototype simulation dataset",
+    "train_rows": 33600,
+    "val_rows": 11200,
+    "test_rows": 11200,
+    "train_pos": 8889,
+    "val_pos": 3722,
+    "test_pos": 2865
+  },
+  "model": {
+    "baseline": "robust median/MAD per zone (healthy training data)",
+    "anomaly_detector": "IsolationForest (healthy-only)",
+    "classifier": "RandomForest + isotonic calibration",
+    "window": 15,
+    "alarm_threshold": 0.5,
+    "sustained_ticks": 3
+  },
+  "train_seconds": 387.08
+}

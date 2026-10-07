@@ -1,0 +1,383 @@
+{
+  "generated_at": "2026-10-06 22:26:14",
+  "dataset_label": "Prototype simulation dataset",
+  "engine": "Same live pipeline as the dashboard (app/main.py run_ticks)",
+  "results": [
+    {
+      "test": "TEST 1 - Normal infrastructure",
+      "condition": "120 simulated minutes, healthy operation (incl. rain, pump cycles, demand transients, sensor bias)",
+      "expected": "No warning",
+      "ai_result": "NO WARNING",
+      "risk_score": 4.0,
+      "bands": {
+        "zone-a": "NORMAL",
+        "zone-b": "NORMAL",
+        "zone-c": "NORMAL",
+        "zone-d": "NORMAL"
+      },
+      "max_failure_probability_pct": 0.1,
+      "events_created": 0,
+      "detection_time": "n/a (no anomaly expected)",
+      "evidence": {
+        "zone-a": [
+          {
+            "sensor": "moisture",
+            "label": "Moisture",
+            "unit": "%",
+            "current": 17.247,
+            "baseline": 18.038,
+            "delta_pct": -4.39,
+            "z_score": -1.18,
+            "deviation_pct_of_tolerance": 15.9,
+            "sub_score": 6.8,
+            "contribution": 1.8,
+            "state": "Normal"
+          },
+          {
+            "sensor": "pressure",
+            "label": "Pressure",
+            "unit": "bar",
+            "current": 3.51,
+            "baseline": 3.519,
+            "delta_pct": -0.24,
+            "z_score": -0.43,
+            "deviation_pct_of_tolerance": 8.7,
+            "sub_score": 2.1,
+            "contribution": 0.5,
+            "state": "Normal"
+          },
+          {
+            "sensor": "flow",
+            "label": "Flow",
+            "unit": "L/min",
+            "current": 12.213,
+            "baseline": 12.156,
+            "delta_pct": 0.47,
+            "z_score": 0.47,
+            "deviation_pct_of_tolerance": 7.0,
+            "sub_score": 1.4,
+            "contribution": 0.2,
+            "state": "Normal"
+          },
+          {
+            "sensor": "temperature",
+            "label": "Temperature",
+            "unit": "\u00b0C",
+            "current": 22.36,
+            "baseline": 22.367,
+            "delta_pct": -0.03,
+            "z_score": -0.27,
+            "deviation_pct_of_tolerance": 4.1,
+            "sub_score": 0.5,
+            "contribution": 0.1,
+            "state": "Normal"
+          },
+          {
+            "sensor": "vibration",
+            "label": "Vibration / Acoustic",
+            "unit": "mm/s",
+            "current": 0.312,
+            "baseline": 0.308,
+            "delta_pct": 1.28,
+            "z_score": 0.1,
+            "deviation_pct_of_tolerance": 2.0,
+            "sub_score": 0.1,
+            "contribution": 0.0,
+            "state": "Normal"
+          }
+        ],
+        "zone-b": [
+          {
+            "sensor": "temperature",
+            "label": "Temperature",
+            "unit": "\u00b0C",
+            "current": 23.122,
+            "baseline": 22.877,
+            "delta_pct": 1.07,
+            "z_score": 1.25,
+            "deviation_pct_of_tolerance": 18.8,
+            "sub_score": 9.3,
+            "contribution": 1.1,
+            "state": "Normal"
+          },
+          {
+            "sensor": "flow",
+            "label": "Flow",
+            "unit": "L/min",
+            "current": 11.53,
+            "baseline": 11.604,
+            "delta_pct": -0.64,
+            "z_score": 0.94,
+            "deviation_pct_of_tolerance": 13.8,
+            "sub_score": 5.2,
+            "contribution": 0.8,
+            "state": "Normal"
+          },
+          {
+            "sensor": "pressure",
+            "label": "Pressure",
+            "unit": "bar",
+            "current": 3.467,
+            "baseline": 3.459,
+            "delta_pct": 0.23,
+            "z_score": -0.42,
+            "deviation_pct_of_tolerance": 7.9,
+            "sub_score": 1.8,
+            "contribution": 0.4,
+            "state": "Normal"
+          },
+          {
+            "sensor": "moisture",
+            "label": "Moisture",
+            "unit": "%",
+            "current": 18.417,
+            "baseline": 18.71,
+            "delta_pct": -1.57,
+            "z_score": -0.09,
+            "deviation_pct_of_tolerance": 0.9,
+            "sub_score": 0.0,
+            "contribution": 0.0,
+            "state": "Normal"
+          },
+          {
+            "sensor": "vibration",
+            "label": "Vibration / Acoustic",
+            "unit": "mm/s",
+            "current": 0.333,
+            "baseline": 0.342,
+            "delta_pct": -2.66,
+            "z_score": -0.03,
+            "deviation_pct_of_tolerance": 0.6,
+            "sub_score": 0.0,
+            "contribution": 0.0,
+            "state": "Normal"
+          }
+        ],
+        "zone-c": [
+          {
+            "sensor": "moisture",
+            "label": "Moisture",
+            "unit": "%",
+            "current": 19.878,
+            "baseline": 19.26,
+            "delta_pct": 3.21,
+            "z_score": 2.31,
+            "deviation_pct_of_tolerance": 28.9,
+            "sub_score": 20.2,
+            "contribution": 5.3,
+            "state": "Normal"
+          },
+          {
+            "sensor": "temperature",
+            "label": "Temperature",
+            "unit": "\u00b0C",
+            "current": 23.009,
+            "baseline": 23.274,
+            "delta_pct": -1.14,
+            "z_score": -2.26,
+            "deviation_pct_of_tolerance": 31.4,
+            "sub_score": 23.4,
+            "contribution": 2.8,
+            "state": "Normal"
+          },
+          {
+            "sensor": "vibration",
+            "label": "Vibration / Acoustic",
+            "unit": "mm/s",
+            "current": 0.319,
+            "baseline": 0.291,
+            "delta_pct": 9.53,
+            "z_score": 0.58,
+            "deviation_pct_of_tolerance": 11.3,
+            "sub_score": 3.5,
+            "contribution": 0.8,
+            "state": "Normal"
+          },
+          {
+            "sensor": "pressure",
+            "label": "Pressure",
+            "unit": "bar",
+            "current": 3.39,
+            "baseline": 3.389,
+            "delta_pct": 0.03,
+            "z_score": 0.04,
+            "deviation_pct_of_tolerance": 0.8,
+            "sub_score": 0.0,
+            "contribution": 0.0,
+            "state": "Normal"
+          },
+          {
+            "sensor": "flow",
+            "label": "Flow",
+            "unit": "L/min",
+            "current": 10.477,
+            "baseline": 10.792,
+            "delta_pct": -2.92,
+            "z_score": 0.06,
+            "deviation_pct_of_tolerance": 0.9,
+            "sub_score": 0.0,
+            "contribution": 0.0,
+            "state": "Normal"
+          }
+        ],
+        "zone-d": [
+          {
+            "sensor": "pressure",
+            "label": "Pressure",
+            "unit": "bar",
+            "current": 3.614,
+            "baseline": 3.609,
+            "delta_pct": 0.13,
+            "z_score": 1.15,
+            "deviation_pct_of_tolerance": 22.9,
+            "sub_score": 13.4,
+            "contribution": 3.2,
+            "state": "Normal"
+          },
+          {
+            "sensor": "flow",
+            "label": "Flow",
+            "unit": "L/min",
+            "current": 13.196,
+            "baseline": 13.428,
+            "delta_pct": -1.73,
+            "z_score": -1.02,
+            "deviation_pct_of_tolerance": 13.6,
+            "sub_score": 5.0,
+            "contribution": 0.8,
+            "state": "Normal"
+          },
+          {
+            "sensor": "vibration",
+            "label": "Vibration / Acoustic",
+            "unit": "mm/s",
+            "current": 0.377,
+            "baseline": 0.373,
+            "delta_pct": 1.07,
+            "z_score": 0.53,
+            "deviation_pct_of_tolerance": 10.9,
+            "sub_score": 3.3,
+            "contribution": 0.7,
+            "state": "Normal"
+          },
+          {
+            "sensor": "temperature",
+            "label": "Temperature",
+            "unit": "\u00b0C",
+            "current": 22.239,
+            "baseline": 22.07,
+            "delta_pct": 0.77,
+            "z_score": 0.54,
+            "deviation_pct_of_tolerance": 8.1,
+            "sub_score": 1.8,
+            "contribution": 0.2,
+            "state": "Normal"
+          },
+          {
+            "sensor": "moisture",
+            "label": "Moisture",
+            "unit": "%",
+            "current": 17.009,
+            "baseline": 16.923,
+            "delta_pct": 0.51,
+            "z_score": -0.14,
+            "deviation_pct_of_tolerance": 2.0,
+            "sub_score": 0.1,
+            "contribution": 0.0,
+            "state": "Normal"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "test": "TEST 2 - Small hidden failure",
+      "condition": "Small leak (severity ramp 0.55x) introduced in ZONE B; no visible damage anywhere",
+      "expected": "Early anomaly detected",
+      "ai_result": "ANOMALY DETECTED",
+      "risk_score_before": 1.9,
+      "risk_score": 49.4,
+      "band": "WATCH",
+      "failure_probability_pct": 100.0,
+      "confidence_pct": 86.8,
+      "leak_severity_at_detection": 0.378,
+      "detection_time": "17 simulated minutes after leak introduction",
+      "detection_time_sim_min": 17,
+      "primary_evidence": [
+        "Vibration / Acoustic: Moderate anomaly (sub-score 37.2)"
+      ],
+      "recommendation": {
+        "detected": "Acoustic anomaly consistent with a subsurface leak",
+        "action": "Run an acoustic survey along the ZONE B pressure line (Central Distribution Line); localise the turbulence source at joints/valves before moisture reaches the surface.",
+        "priority": "LOW",
+        "reason": "1 of 5 signals crossed their practical tolerance (Vibration / Acoustic); failure probability is 100%.",
+        "signals": [
+          "Vibration / Acoustic"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "test": "TEST 3 - Increasing failure signal",
+      "condition": "Same hidden leak continues to develop in ZONE B (severity ramps toward 1.0)",
+      "expected": "Warning / Critical status",
+      "ai_result": "BAND = CRITICAL",
+      "risk_score": 80.7,
+      "first_warning_time": "6 simulated minutes after TEST 2 detection",
+      "failure_probability_pct": 100.0,
+      "confidence_pct": 85.6,
+      "leak_severity_now": 0.711,
+      "band_progression": [
+        {
+          "band": "WATCH",
+          "ts": 1791305690.5066712,
+          "risk": 37.0
+        },
+        {
+          "band": "WARNING",
+          "ts": 1791305701.27621,
+          "risk": 60.7
+        },
+        {
+          "band": "CRITICAL",
+          "ts": 1791305713.4927866,
+          "risk": 80.7
+        },
+        {
+          "band": "WARNING",
+          "ts": 1791305721.6758797,
+          "risk": 79.4
+        }
+      ],
+      "primary_evidence": [
+        "Moisture: Strong anomaly (sub-score 94.6)",
+        "Vibration / Acoustic: Strong anomaly (sub-score 98.1)",
+        "Flow: Moderate anomaly (sub-score 33.2)"
+      ],
+      "recommendation": {
+        "detected": "Potential hidden pipe leakage",
+        "action": "Inspect underground pipe section in ZONE B (Central Distribution Line): excavate/test the joint band and soil around the flow-meter chainage where moisture and pressure signatures overlap. Multiple independent signals agree - prioritise this inspection today.",
+        "priority": "HIGH",
+        "reason": "3 of 5 signals crossed their practical tolerance (Moisture, Vibration / Acoustic, Flow); failure probability is 100%.",
+        "signals": [
+          "Moisture",
+          "Vibration / Acoustic",
+          "Flow"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "test": "TEST 3b - Repair + verification (closed loop)",
+      "condition": "Leak repaired, 45 simulated minutes of new readings collected",
+      "expected": "Risk falls back to NORMAL and resolution is verified",
+      "ai_result": "RESOLUTION VERIFIED",
+      "risk_score_before": 80.7,
+      "risk_score": 2.1,
+      "band": "NORMAL",
+      "verification_time": "45 simulated minutes of post-repair readings",
+      "pass": true
+    }
+  ],
+  "all_passed": true
+}
