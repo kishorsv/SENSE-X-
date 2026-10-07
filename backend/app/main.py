@@ -1596,6 +1596,22 @@ async def ws_endpoint(ws: WebSocket) -> None:
 # serve the built frontend from the API process (single-port demo mode)
 _DIST = os.path.join(ROOT, "frontend", "dist")
 if os.path.isdir(_DIST):
+    from fastapi.responses import FileResponse
     from fastapi.staticfiles import StaticFiles
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa_fallback(full_path: str) -> FileResponse:
+        """Serve the SPA shell for client-side routes.
+
+        Makes deep links (e.g. /zones/zone-b) survive a reload instead of 404,
+        while unknown API paths still get a JSON 404.
+        """
+        if full_path.startswith(("api/", "docs", "redoc", "openapi.json")):
+            raise HTTPException(404, f"unknown endpoint /{full_path}")
+        if full_path:
+            candidate = os.path.join(_DIST, *full_path.split("/"))
+            if os.path.isfile(candidate) and os.path.commonpath([_DIST, candidate]) == _DIST:
+                return FileResponse(candidate)
+        return FileResponse(os.path.join(_DIST, "index.html"))
 
     app.mount("/", StaticFiles(directory=_DIST, html=True), name="frontend")

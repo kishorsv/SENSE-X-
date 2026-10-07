@@ -136,7 +136,7 @@ export default function DemoMode() {
   const stop = () => { abortRef.current = true; };
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div className="demo-anchor">
       <button
         className={`btn small ${running ? 'danger' : 'primary'}`}
         onClick={() => (running ? stop() : setOpen((o) => !o))}
@@ -148,10 +148,7 @@ export default function DemoMode() {
       </button>
 
       {open && (
-        <div className="demo-panel" style={{
-          position: 'absolute', top: 'calc(100% + 8px)', right: 0,
-          width: 'min(94vw, 460px)', zIndex: 60, background: 'var(--panel)',
-        }} role="region" aria-label="Demo mode">
+        <div className="demo-panel" role="region" aria-label="Demo mode">
           <div className="row spread">
             <div>
               <div className="small strong" style={{ letterSpacing: 1.2 }}>DEMO SEQUENCE</div>

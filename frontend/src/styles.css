@@ -509,9 +509,16 @@ table.t tr:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px
 }
 .theme-toggle:hover { background: var(--panel-3); border-color: var(--dim); }
 
+.demo-anchor { position: relative; }
 .demo-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(94vw, 460px);
+  z-index: 60;
+  background: var(--panel);
   border: 1px dashed var(--line-2); border-radius: var(--radius);
-  padding: 14px 16px; background: var(--panel-2);
+  padding: 14px 16px;
 }
 .demo-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .demo-step {
@@ -570,6 +577,10 @@ table.t tr:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px
   .zonemap { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
   .title-lg { font-size: 18px; }
+  /* the demo panel becomes an in-flow full-width block: an anchored dropdown
+     would be pushed off-screen by the wrapped header rows */
+  .demo-anchor { flex: 1 0 100%; position: static; }
+  .demo-panel { position: static; width: 100%; margin-top: 8px; }
   .ev-row { grid-template-columns: 1fr; gap: 6px; }
   .ev-state { text-align: left; }
   .table-scroll { -webkit-overflow-scrolling: touch; }
