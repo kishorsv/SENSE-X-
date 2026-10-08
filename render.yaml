@@ -1,0 +1,10 @@
+# Render Blueprint — one-click deploy for SENSE-X.
+# Open https://render.com/deploy?repo=https://github.com/kishorsv/SENSE-X-
+# Render reads this file and creates the service automatically.
+services:
+  - type: web
+    name: sense-x
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health

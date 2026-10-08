@@ -1,0 +1,17 @@
+# Keep the Docker build context small and free of secrets/local artifacts.
+.git
+.github
+.venv
+.freebuff
+.tools
+**/__pycache__
+**/*.pyc
+**/node_modules
+frontend/dist
+data/*.db
+data/*_scratch.db
+*.log
+.env
+.env.local
+backend/app/.env
+backend/app/.env.local
