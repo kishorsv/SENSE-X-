@@ -13,6 +13,10 @@ HIDDEN SIGNAL  →  AI DETECTION  →  EARLY WARNING  →  PREVENTIVE ACTION  �
 ```
 
 ---
+## 🚀 Live Demo
+
+🔗 **[SENSE-X — Early Command Center](https://sense-x-t4ok.onrender.com/)**
+
 
 ## 1. What this prototype actually does
 
